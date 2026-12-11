@@ -1,37 +1,39 @@
 # Doodle Duel
-You draw, the model guesses live, and it says when it doesn't know.
 
-    pip install -r requirements.txt
-    python train.py   # downloads data, trains, saves cnn.pt and config.json
-    python app.py     # open the local link
+**Draw it. Guess it. Duel it.**
 
-Data: Google's Quick, Draw! dataset (CC BY 4.0).
+Doodle Duel is an AI-powered multiplayer drawing game where players compete to bring the same prompt to life through their drawings.
 
-## Results (fill in from your run)
-| Metric | Value |
-|---|---|
-| NumPy network test accuracy | |
-| CNN test accuracy | |
-| Unknown drawings rejected | |
-| AUROC known vs unknown | |
+Play with random opponents or invite friends to a private room. Everyone draws independently while watching each other's canvases in real time. At the end, AI evaluates the drawings, reveals its guesses, and ranks the players.
 
-## Interview questions
-1. Why does the CNN beat the dense network?
-2. What do dropout and the validation set each do?
-3. Why can a softmax model be confident about something it never saw?
-4. What does the threshold trade off? Why is it not chosen on test data?
-5. Which two classes get confused most, and why?
-6. Why might your drawings differ from the dataset's?
+## Features
 
-## Share it and collect data
-`python app.py` prints a public `gradio.live` link (valid up to 1 week; your PC must stay on).
-Visits and results are saved to `events.csv`. See them with `python stats.py`.
+- Quick matchmaking
+- Private rooms and invitations
+- Real-time multiplayer drawing
+- AI-powered drawing recognition
+- Scores, rankings, and results
+- Shareable result cards for X (Twitter)
 
-## Permanent website (free, GitHub Pages)
-1. `python train.py`, then `python export.py`.
-2. Create a Google Sheet, add `sheet.gs` (see its comments), and paste the web app URL into `SHEET_URL` in `web/index.html`.
-3. Test: open `web/index.html` in your browser.
-4. Create a new public GitHub repo and upload the *contents* of `web/` (index.html, cnn.js, model.js).
-5. Repo Settings > Pages > Deploy from a branch > main, / (root) > Save.
+## Tech Stack
 
-Accuracy in the Sheet: `=AVERAGEIF(C:C,"round",G:G)`  Visits: `=COUNTIF(C:C,"visit")`
+Built with web technologies and machine learning.
+
+## Getting Started
+
+Clone the repository:
+
+```bash
+git clone YOUR_REPOSITORY_URL
+cd doodle-duel
+```
+
+Install dependencies and configure environment variables according to the frontend and backend setup.
+
+## Project Status
+
+Actively evolving. The existing application is being upgraded to support a complete multiplayer experience.
+
+---
+
+**Made for people who can't draw, but love to compete.**

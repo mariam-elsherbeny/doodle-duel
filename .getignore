@@ -1,0 +1,15 @@
+# Python cache & virtual environments
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Gradio temporary files & certificates
+.gradio/
+
+# Large dataset files (prevents GitHub 100MB upload errors)
+data/*.npy
+*.npy
+
+# Prevent nested Git repo conflict with your live web folder
+web/.git/

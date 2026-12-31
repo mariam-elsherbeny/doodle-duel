@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <img src="<src="https://github.com/user-attachments/assets/9048d506-96f5-40a6-ae14-732fa369b1b8" />" alt="Doodle Duel home screen" width="680" />
+  <img src="https://github.com/user-attachments/assets/9048d506-96f5-40a6-ae14-732fa369b1b8" alt="Doodle Duel home screen" width="680" />
 </p>
 
 <p align="center">

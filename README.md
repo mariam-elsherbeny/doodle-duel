@@ -1,12 +1,9 @@
 # Doodle Duel
 
-<p align="center">
-  <strong>Draw it. Make the AI guess it.</strong><br/>
-  A doodling game that turns image classification into a playful challenge — including the moments when the model isn't confident enough to guess.
-</p>
+Doodle Duel is an interactive drawing game that tests image classification on hand-drawn sketches. As a player draws, the model updates its predictions and can abstain when its confidence is too low.
 
 <p align="center">
-  <a href="https://mariam-elsherbeny.github.io/web/"><strong>Play Doodle Duel</strong></a>
+  <a href="https://mariam-elsherbeny.github.io/web/"><strong>Live Demo</strong></a>
 </p>
 
 <p align="center">
@@ -24,60 +21,63 @@
 
 ---
 
-## Overview
+## Project overview
 
-Doodle Duel is a browser-based drawing game that evaluates how well image classifiers recognise quick, hand-drawn sketches. The model updates its predictions as a player draws and can abstain when confidence is low.
+The browser game provides the player experience. This repository contains the machine-learning pipeline: data preparation, model training, and evaluation.
 
-The playable interface is hosted separately. This repository contains the dataset pipeline, model implementations, training, and evaluation code.
+The prediction flow:
+1. Crop the drawing and resize it while preserving its aspect ratio.
+2. Centre it on a 28 × 28 canvas and normalise pixel values.
+3. Run inference with the CNN and obtain class probabilities.
+4. Apply a confidence threshold calibrated on validation data.
+5. Return the predicted class or abstain when confidence is insufficient.
 
-## Prediction pipeline
-
-1. The player draws the assigned prompt on the browser canvas.
-2. The sketch is cropped, resized while preserving aspect ratio, centred on a 28×28 canvas, and normalised.
-3. The CNN predicts the drawing and returns class probabilities.
-4. A validation-calibrated confidence threshold determines whether the model should return a prediction or abstain.
-5. The game checks the prediction against the target. Anonymous interaction events are logged; drawings are not stored.
+The game compares predictions with the target prompt. Anonymous interaction events are logged; drawings are not stored.
 
 ## Models
 
-Two classifiers are implemented and compared:
+Two classifiers are implemented as a baseline comparison.
 
-| Model | Implementation |
+| Model | Architecture |
 |---|---|
-| Neural network baseline | NumPy, from scratch: one ReLU hidden layer, softmax output, cross-entropy, L2 regularisation, and mini-batch SGD |
-| Convolutional neural network | PyTorch: two convolutional blocks (32 and 64 channels), ReLU, max pooling, dropout, and dense layers |
+| Neural network baseline | NumPy implementation with one ReLU hidden layer, softmax output, cross-entropy loss, L2 regularisation, and mini-batch SGD |
+| Convolutional neural network | PyTorch implementation with two convolutional blocks (32 and 64 channels), ReLU, max pooling, dropout, and fully connected layers |
 
-The models cover 10 known categories: **cat, house, tree, fish, car, star, apple, bicycle, clock, and flower**.
+The classifiers recognise 10 known categories: cat, house, tree, fish, car, star, apple, bicycle, clock, and flower.
 
-An **other** class is formed from 15 additional categories. Three more categories — **airplane, guitar, and snake** — are held out from training to evaluate rejection of unfamiliar drawings.
+An additional **other** class is built from 15 categories. Airplane, guitar, and snake are excluded from training and reserved as unseen categories for evaluating the model's ability to reject unfamiliar inputs.
 
-## Data & evaluation
+## Dataset and evaluation
 
-The project uses Google's [Quick, Draw! dataset](https://github.com/googlecreativelab/quickdraw-dataset) in Numpy bitmap format.
+The project uses Google's [Quick, Draw! dataset](https://github.com/googlecreativelab/quickdraw-dataset), in NumPy bitmap format.
 
-For each known category, the data is split in order into:
+For each known category, the dataset is divided in order into:
+- 4,500 training examples
+- 750 validation examples
+- 750 test examples
 
-- 4,500 training drawings
-- 750 validation drawings
-- 750 test drawings
+Each of the 15 categories used to form the **other** class contributes 400 examples and follows the same split procedure. A fixed random seed makes the **other**-class split reproducible.
 
-The 15 categories used for the *other* class contribute 400 drawings each, then follow the same per-class split procedure. The split for the *other* class is reproducible through a fixed random seed.
+Validation data is used for model selection and confidence-threshold calibration. The CNN checkpoint with the highest validation accuracy is retained. The rejection threshold is set to the 10th percentile of maximum known-class confidence on validation examples from known categories.
 
-**Validation is kept for model selection and threshold calibration.** The CNN checkpoint with the best validation accuracy is saved. The rejection threshold is set using the 10th percentile of maximum known-class confidence on validation examples from known categories.
+Final classification performance is measured on the held-out test set. The three unseen categories are used to assess rejection of unfamiliar inputs. The evaluation script reports:
+- Test accuracy and confusion matrix
+- Known-class and unknown-class rejection rates
+- AUROC for distinguishing known from unknown examples
 
-The held-out test set is used for final classification evaluation, while the three unseen categories assess rejection of unfamiliar inputs. The training script reports test accuracy, a confusion matrix, known/unknown rejection rates, and AUROC for separating known from unknown examples. No headline metrics are hard-coded here; results should come from an actual run.
+Metrics are intentionally not stated in this README; they should be taken from an actual evaluation run.
 
-## Training pipeline
+## Training outputs
 
-The pipeline downloads the required Quick, Draw! bitmap categories, trains both classifiers, and saves the CNN checkpoint (`cnn.pt`) and model configuration (`config.json`).
+The training pipeline downloads the required Quick, Draw! bitmap categories, trains both classifiers, and saves the CNN checkpoint as `cnn.pt` and its configuration as `config.json`.
 
-## Dataset credit
+## Dataset attribution
 
-Quick, Draw! dataset drawings are provided by Google under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See the dataset project for details.
+Quick, Draw! dataset drawings are provided by Google under the [Creative Commons Attribution 4.0 International licence](https://creativecommons.org/licenses/by/4.0/).
 
 ---
 
 <p align="center">
-  **Built by [Mariam Elsherbeny](https://github.com/mariam-elsherbeny)** ·
-  <a href="https://www.linkedin.com/in/mariam-el-sherbeny/">LinkedIn</a>
+  <a href="https://github.com/mariam-elsherbeny">Mariam Elsherbeny</a>
+  · <a href="https://www.linkedin.com/in/mariam-el-sherbeny/">LinkedIn</a>
 </p>

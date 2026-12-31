@@ -6,9 +6,7 @@
 </p>
 
 <p align="center">
-  <a href="https://mariam-elsherbeny.github.io/web/"><strong>▶ PLAY DOODLE DUEL</strong></a>
-  &nbsp;·&nbsp;
-  <a href="https://github.com/mariam-elsherbeny/doodle-duel">Explore the project</a>
+  <a href="https://mariam-elsherbeny.github.io/web/"><strong>Play Doodle Duel</strong></a>
 </p>
 
 <p align="center">
@@ -26,19 +24,19 @@
 
 ---
 
-## The idea
+## Overview
 
-Can a model recognise a quick, messy doodle? Doodle Duel makes that question a game. Players sketch while the AI updates its guesses — and, when confidence is low, it can choose **not** to guess.
+Doodle Duel is a browser-based drawing game that evaluates how well image classifiers recognise quick, hand-drawn sketches. The model updates its predictions as a player draws and can abstain when confidence is low.
 
-The browser game is the playable experience; this repository contains the dataset pipeline, model training and evaluation code.
+The playable interface is hosted separately. This repository contains the dataset pipeline, model implementations, training, and evaluation code.
 
-## How a round works
+## Prediction pipeline
 
-1. **Draw** a prompt on the canvas.
-2. **Preprocess** the sketch: crop, resize while preserving aspect ratio, centre it on a 28×28 canvas, and normalise.
-3. **Predict** with the CNN and show the leading class probabilities.
-4. **Handle uncertainty:** compare the highest known-class probability with a confidence threshold selected on validation data.
-5. **Play:** check the prediction against the target and log anonymous interaction events. Drawings are not stored.
+1. The player draws the assigned prompt on the browser canvas.
+2. The sketch is cropped, resized while preserving aspect ratio, centred on a 28×28 canvas, and normalised.
+3. The CNN predicts the drawing and returns class probabilities.
+4. A validation-calibrated confidence threshold determines whether the model should return a prediction or abstain.
+5. The game checks the prediction against the target. Anonymous interaction events are logged; drawings are not stored.
 
 ## Models
 
@@ -69,9 +67,9 @@ The 15 categories used for the *other* class contribute 400 drawings each, then 
 
 The held-out test set is used for final classification evaluation, while the three unseen categories assess rejection of unfamiliar inputs. The training script reports test accuracy, a confusion matrix, known/unknown rejection rates, and AUROC for separating known from unknown examples. No headline metrics are hard-coded here; results should come from an actual run.
 
-## Training & evaluation
+## Training pipeline
 
-The training pipeline downloads the required Quick, Draw! bitmap categories, trains the NumPy baseline and CNN, and saves `cnn.pt` and `config.json`.
+The pipeline downloads the required Quick, Draw! bitmap categories, trains both classifiers, and saves the CNN checkpoint (`cnn.pt`) and model configuration (`config.json`).
 
 ## Dataset credit
 

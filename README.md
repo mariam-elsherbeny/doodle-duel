@@ -20,7 +20,6 @@
   <img src="https://img.shields.io/badge/PyTorch-EE4C2C?logo=pytorch&logoColor=white" alt="PyTorch" />
   <img src="https://img.shields.io/badge/NumPy-013243?logo=numpy&logoColor=white" alt="NumPy" />
   <img src="https://img.shields.io/badge/scikit--learn-F7931E?logo=scikitlearn&logoColor=white" alt="scikit-learn" />
-  <img src="https://img.shields.io/badge/Gradio-F97316?logo=gradio&logoColor=white" alt="Gradio" />
   <img src="https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black" alt="JavaScript" />
   <img src="https://img.shields.io/badge/GitHub_Pages-222222?logo=github&logoColor=white" alt="GitHub Pages" />
 </p>
@@ -31,7 +30,7 @@
 
 Can a model recognise a quick, messy doodle? Doodle Duel makes that question a game. Players sketch while the AI updates its guesses — and, when confidence is low, it can choose **not** to guess.
 
-The browser game is the playable experience; this repository contains the dataset pipeline, model training and evaluation code, and the Gradio prototype.
+The browser game is the playable experience; this repository contains the dataset pipeline, model training and evaluation code.
 
 ## How a round works
 
@@ -39,7 +38,7 @@ The browser game is the playable experience; this repository contains the datase
 2. **Preprocess** the sketch: crop, resize while preserving aspect ratio, centre it on a 28×28 canvas, and normalise.
 3. **Predict** with the CNN and show the leading class probabilities.
 4. **Handle uncertainty:** compare the highest known-class probability with a confidence threshold selected on validation data.
-5. **Play:** check the prediction against the target and log anonymous interaction events. The Gradio prototype does not save drawings.
+5. **Play:** check the prediction against the target and log anonymous interaction events. Drawings are not stored.
 
 ## Models
 
@@ -70,21 +69,9 @@ The 15 categories used for the *other* class contribute 400 drawings each, then 
 
 The held-out test set is used for final classification evaluation, while the three unseen categories assess rejection of unfamiliar inputs. The training script reports test accuracy, a confusion matrix, known/unknown rejection rates, and AUROC for separating known from unknown examples. No headline metrics are hard-coded here; results should come from an actual run.
 
-## Anonymous interaction data
+## Training & evaluation
 
-The Gradio prototype logs visits and round results to `events.csv`. Logged fields include event type, target, prediction, confidence, and correctness. **Player drawings are not stored.** Run `python stats.py` to inspect the collected events.
-
-## Gradio prototype
-
-To run the training pipeline and prototype locally:
-
-```bash
-pip install -r requirements.txt
-python train.py
-python app.py
-```
-
-Training downloads the required Quick, Draw! bitmap categories, trains the NumPy baseline and CNN, and saves `cnn.pt` and `config.json`. The Gradio app launches with a temporary share link; the host machine must remain running while that link is active.
+The training pipeline downloads the required Quick, Draw! bitmap categories, trains the NumPy baseline and CNN, and saves `cnn.pt` and `config.json`.
 
 ## Dataset credit
 

@@ -5,6 +5,7 @@
 <p align="center">
   <a href="https://mariam-elsherbeny.github.io/web/"><strong>PLAY DOODLE DUEL ↗</strong></a>
 </p>
+<img width="800" height="948" alt="doodle" src="https://github.com/user-attachments/assets/8f391a8d-107b-408a-b855-9f64f0e0900f" />
 
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white" />
